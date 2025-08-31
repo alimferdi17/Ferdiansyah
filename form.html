@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO LIST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>TODO LIST</h2>
+
+    <form id="formBarang">
+      <input type="text" id="namaBarang" placeholder="Masukkan nama barang" required>
+      <button type="submit">Tambah</button>
+    </form>
+
+    <ul id="daftarBarang">
+      <!-- Barang akan ditambahkan di sini -->
+    </ul>
+  </div>
+
+  <script>
+    // Ambil elemen DOM
+    const form = document.getElementById('formBarang');
+    const input = document.getElementById('namaBarang');
+    const list = document.getElementById('daftarBarang');
+
+    // Saat form disubmit
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const nama = input.value.trim();
+      if (nama === '') {
+        alert('Nama barang tidak boleh kosong!');
+        return;
+      }
+
+      // Buat elemen <li>
+      const item = document.createElement('li');
+      item.textContent = nama;
+
+      // Tambahkan tombol hapus (opsional)
+      const tombolHapus = document.createElement('button');
+      tombolHapus.textContent = 'Hapus';
+      tombolHapus.className = 'hapus';
+      tombolHapus.onclick = function() {
+        list.removeChild(item);
+      };
+
+      item.appendChild(tombolHapus);
+      list.appendChild(item);
+
+      // Reset input
+      input.value = '';
+    });
+  </script>
+
+</body>
+</html>
